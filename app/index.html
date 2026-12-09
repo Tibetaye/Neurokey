@@ -78,6 +78,18 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 .cb{background:linear-gradient(135deg,var(--char),var(--plot));color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--char) 80%,transparent)}.cb.alt{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 .lock{background:radial-gradient(circle at 20% 20%,#3b3590,transparent 40%),radial-gradient(circle at 80% 70%,#5b3a8f,transparent 40%),var(--night)}
 .stat,.panel input[type=text],.panel textarea{box-shadow:0 2px 0 var(--line)}
+/* tidy home: one header row, grown-ups sheet, one-line modes */
+header{flex-wrap:nowrap}header h1{white-space:nowrap}.hdr{flex-wrap:nowrap!important}
+.hdr{align-items:center}.hdr .pill{white-space:nowrap;min-height:44px;padding:6px 12px;font-size:15px}.ib{width:44px;height:44px;padding:0;font-size:22px;line-height:1;display:inline-grid;place-items:center}
+#menuTip{text-align:center;margin:4px 0}
+#modes{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:4px -16px 12px;padding:2px 16px 6px}#modes::-webkit-scrollbar{display:none}#modes .pill{flex:none;min-height:44px}
+.slot{font-size:clamp(26px,8vw,60px)}.slot.next{border-color:var(--char);background:color-mix(in srgb,var(--char) 10%,transparent)}
+.go[disabled]{opacity:1;background:var(--line);color:var(--mut);box-shadow:none}
+#gmenu{position:fixed;inset:0;z-index:25}#gmenu .scrim{position:absolute;inset:0;background:rgba(20,16,50,.45)}
+#gmenu .sheet{position:absolute;inset-inline:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+#gmenu .list{display:grid;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+#gmenu .list button{text-align:start;padding:14px 16px;min-height:52px;font-weight:700;border-bottom:1px solid var(--line)}#gmenu .list button:last-child{border-bottom:0}
+#gmenu .out{width:100%;min-height:50px;color:#b3261e}
 </style>
 <meta name="theme-color" content="#2a2354">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -96,7 +108,8 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </head>
 <body>
 <div class="wrap" id="app">
-<header><h1 style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)">Neurokey</h1><span><button class="pill" id="labBtn">🤖 AI Lab</button> <button class="pill" id="langBtn">🌍 العربية</button> <button class="pill" id="loginBtn">🔑 Sign in</button> <button class="pill" id="plansBtn">⭐ Plans</button> <button class="pill" id="chg" hidden>🔄 Age</button> <button class="pill" id="openAdult">For adults</button></span></header>
+<header><h1 style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)">Neurokey</h1><span class="hdr"><button class="pill" id="langBtn">🌍 العربية</button> <button class="pill ib" id="menuBtn" aria-label="Grown-ups menu" aria-haspopup="dialog" aria-expanded="false">☰</button></span></header>
+<p class="small" id="menuTip" role="status" aria-live="polite" hidden>Grown-ups: press and hold ☰ to open the menu.</p>
 
 <section id="home">
   <p class="small" style="text-align:center">Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.</p>
@@ -108,9 +121,9 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
   <div id="opts"></div>
   <div class="board" id="board" aria-label="Story board"></div>
   <button class="go" id="go" disabled></button>
+  <p class="small" id="hint" style="text-align:center;margin:0"></p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="tray" id="tray"></div>
-  <p class="small" id="hint" style="text-align:center"></p>
 </section>
 
 <section id="out" class="story" hidden>
@@ -162,6 +175,11 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
   <h3 style="margin:18px 0 6px">AI Lab progress (this device)</h3><div class="tw"><table id="labrep"></table></div><p class="small" id="labsum"></p>
   <div class="row" style="justify-content:flex-start"><button class="pill" id="exp">Save CSV</button><button class="pill" id="clr">Clear all data</button></div>
   <textarea id="csv" rows="6" hidden readonly style="margin-top:10px"></textarea>
+</div></div>
+<div id="gmenu" hidden><div class="scrim" id="gmScrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+ <div class="row" style="justify-content:space-between;margin:0 0 4px"><h2 id="gmTitle">Grown-ups</h2><button class="pill" id="gmClose">Close</button></div>
+ <div class="list"><button id="chg" hidden>🔄 Age</button><button id="plansBtn">⭐ Plans</button><button id="labBtn">🤖 AI Lab</button><button id="openAdult">For adults</button></div>
+ <button class="pill out" id="loginBtn">🔑 Sign in</button>
 </div></div>
 <div class="lock" id="lock" hidden><div><div style="font-size:90px">🌙</div><h2 style="font-size:40px">Goodnight</h2><p>Sleep timer finished.</p><button class="pill" id="unlock" style="color:#2a2354">Unlock (adult)</button></div></div>
 
@@ -244,10 +262,10 @@ function reset(){board=[];tFirst=null;t0=Date.now();rec=null}
 function draw(){const a=ag();
  $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="pill" data-m="${k}" aria-pressed="${k===M}">${m.i} ${m.t}</button>`).join('');
  opts();$('go').textContent='✨ Make it';$('hint').textContent=`Tap pictures to add them (pick at least ${a.min}, up to ${a.slots}). Tap a picture on the board to remove it.`;
- $('board').style.gridTemplateColumns=`repeat(${a.cols},1fr)`;$('tray').style.gridTemplateColumns=`repeat(${a.cols===2?2:a.cols},1fr)`;
+ $('board').style.gridTemplateColumns=`repeat(${innerWidth<600?(a.slots<=6?a.slots:4):a.cols},minmax(0,1fr))`;$('tray').style.gridTemplateColumns=`repeat(${a.cols===2?2:a.cols},1fr)`;
  $('tabs').innerHTML=Object.keys(a.cats).map(k=>`<button class="tab" role="tab" aria-selected="${k===cat}" data-k="${k}" aria-label="${k}">${CI[k]}</button>`).join('');
  $('tray').innerHTML=a.cats[cat].map(id=>`<button class="tile f-${cat}" data-id="${id}" aria-label="${R[id][1]}">${R[id][0]}<span>${R[id][1]}</span></button>`).join('');
- $('board').innerHTML=Array.from({length:a.slots},(_,i)=>{const id=board[i];return id?`<button class="slot full f-${catOf(id)}" data-i="${i}" aria-label="Remove ${R[id][1]}">${R[id][0]}</button>`:'<div class="slot"></div>'}).join('');
+ $('board').innerHTML=Array.from({length:a.slots},(_,i)=>{const id=board[i];return id?`<button class="slot full f-${catOf(id)}" data-i="${i}" aria-label="Remove ${R[id][1]}">${R[id][0]}</button>`:`<div class="slot${i===board.length?' next':''}"></div>`}).join('');
  $('go').disabled=board.length<minT()}
 $('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){M=b.dataset.m;draw()}};
 $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.k;draw()}};
@@ -373,7 +391,7 @@ $('drama').onclick=()=>{DRAMA=!DRAMA;$('drama').setAttribute('aria-pressed',DRAM
 let LANG=store.get('nk_lang','en');
 const ARS='happy=سعادة,surprised=دهشة,sad=حزن,brave=شجاعة,sleepy=نعاس,loving=حب,curious=فضول,excited=حماس,calm=هدوء,silly=مرح,shy=خجل,proud=فخر,giggly=ضحك,cosy=دفء,hopeful=أمل,dragon=تنين,unicorn=يونيكورن,fairy=جنية*,tortoise=سلحفاة*,bear=دب,fox=ثعلب,owl=بومة*,robot=روبوت,whale=حوت,penguin=بطريق,octopus=أخطبوط,elephant=فيل,butterfly=فراشة*,rabbit=أرنب,cat=قطة*,puppy=جرو,duck=بطة*,castle=قلعة,volcano=بركان,sea=بحر,forest=غابة,mountain=جبل,island=جزيرة,space=فضاء,desert=صحراء,lake=بحيرة,city=مدينة,farm=مزرعة,beach=شاطئ,cave=كهف,garden=حديقة,meadow=مرج,playground=ملعب,jungle=أدغال,telescope=تلسكوب,mixing=خلط,numbers=أعداد,globe=كرة أرضية,moon=قمر,seed=بذرة,rainbow=قوس قزح,magnet=مغناطيس,microscope=مجهر,energy=كهرباء,water=ماء,sound=صوت,bee=نحل,rock=صخور,gravity=جاذبية,light=ضوء,mystery=لغز,quest=مهمة,puzzle=أحجية,team=عمل جماعي,treasure=كنز,door=باب سري,rescue=إنقاذ,race=سباق,lost=صديق ضائع,invent=اختراع,secret=سر,party=حفلة,balloon=بالون,train=قطار,bike=دراجة,kite=طائرة ورقية,book=كتاب,paint=ألوان,ball=كرة,teddy=دبدوب,guitar=غيتار,boat=قارب,rocket=صاروخ,drum=طبل,cake=كعكة,umbrella=مظلة,hat=قبعة,lantern=فانوس,sunny=مشمسًا,rainy=ماطرًا,snowy=ثلجيًا,windy=عاصفًا,starry=مرصّعًا بالنجوم,foggy=ضبابيًا,cloudy=غائمًا,sunrise=صباحيًا,sunset=ذهبيًا,moonlit=مقمرًا,frosty=باردًا,stormy=رعديًا,shooting=مليئًا بالشهب';
 const AR={},ORIG={};ARS.split(',').forEach(p=>{const i=p.indexOf('=');AR[p.slice(0,i)]=p.slice(i+1)});Object.keys(AR).forEach(k=>{if(R[k])ORIG[k]=R[k][1]});
-const UI={'🤖 AI Lab':'🤖 مختبر الذكاء الاصطناعي','⭐ Plans':'⭐ الخطط','🔄 Age':'🔄 العمر','For adults':'للبالغين',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'للكبار: اختاروا الفئة العمرية للطفل. لكل فئة صورها وحجم لوحتها وأسلوب قصصها.','Ages 3–4':'الأعمار 3–4','Ages 5–7':'الأعمار 5–7','Ages 8–11':'الأعمار 8–11','Big pictures, short and repeating stories':'صور كبيرة وقصص قصيرة ومتكررة','Stories, facts and activities':'قصص ومعلومات وأنشطة','Plots, puzzles and curriculum topics':'حبكات وألغاز ومواضيع دراسية','🌙 Story':'🌙 قصة','🔬 Learn':'🔬 تعلّم','🌳 Outdoors':'🌳 في الخارج','📖 Long story':'📖 قصة طويلة','🎓 Lessons':'🎓 دروس','✨ Make it':'✨ اصنعها','✨ Thinking…':'✨ جارٍ التفكير…','✨ Planning…':'✨ جارٍ التخطيط…','🎭 Dramatic':'🎭 درامي','🌙 Calm':'🌙 هادئ','🌙 Sleep timer: off':'🌙 مؤقت النوم: متوقف','🌙 Sleep timer: 15 minutes':'🌙 مؤقت النوم: 15 دقيقة','🌙 Sleep timer: 3 stories':'🌙 مؤقت النوم: 3 قصص','Goodnight':'تصبحون على خير','Sleep timer finished.':'انتهى مؤقت النوم.','Unlock (adult)':'فتح القفل (للبالغين)','The voice did not start. Tap ▶ to hear the story.':'لم يبدأ الصوت. اضغط ▶ لسماع القصة.','No voice on this device, so it shows without sound.':'لا يوجد صوت على هذا الجهاز، لذا تُعرض القصة بدون صوت.'};
+const UI={'Grown-ups':'الكبار','Close':'إغلاق','Grown-ups: press and hold ☰ to open the menu.':'للكبار: اضغط مطولًا على ☰ لفتح القائمة.','🤖 AI Lab':'🤖 مختبر الذكاء الاصطناعي','⭐ Plans':'⭐ الخطط','🔄 Age':'🔄 العمر','For adults':'للبالغين',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'للكبار: اختاروا الفئة العمرية للطفل. لكل فئة صورها وحجم لوحتها وأسلوب قصصها.','Ages 3–4':'الأعمار 3–4','Ages 5–7':'الأعمار 5–7','Ages 8–11':'الأعمار 8–11','Big pictures, short and repeating stories':'صور كبيرة وقصص قصيرة ومتكررة','Stories, facts and activities':'قصص ومعلومات وأنشطة','Plots, puzzles and curriculum topics':'حبكات وألغاز ومواضيع دراسية','🌙 Story':'🌙 قصة','🔬 Learn':'🔬 تعلّم','🌳 Outdoors':'🌳 في الخارج','📖 Long story':'📖 قصة طويلة','🎓 Lessons':'🎓 دروس','✨ Make it':'✨ اصنعها','✨ Thinking…':'✨ جارٍ التفكير…','✨ Planning…':'✨ جارٍ التخطيط…','🎭 Dramatic':'🎭 درامي','🌙 Calm':'🌙 هادئ','🌙 Sleep timer: off':'🌙 مؤقت النوم: متوقف','🌙 Sleep timer: 15 minutes':'🌙 مؤقت النوم: 15 دقيقة','🌙 Sleep timer: 3 stories':'🌙 مؤقت النوم: 3 قصص','Goodnight':'تصبحون على خير','Sleep timer finished.':'انتهى مؤقت النوم.','Unlock (adult)':'فتح القفل (للبالغين)','The voice did not start. Tap ▶ to hear the story.':'لم يبدأ الصوت. اضغط ▶ لسماع القصة.','No voice on this device, so it shows without sound.':'لا يوجد صوت على هذا الجهاز، لذا تُعرض القصة بدون صوت.'};
 
 const LD=['Data is the examples AI learns from. Better, more varied data helps it learn better.','If AI only learns from some examples or people, it can get others wrong. Everyone should be included.','AI can make things that look real. Ask a grown-up, look closely and check another source.'];
 const LAR={'Skills for growing up with AI. Works without internet. Grown-ups: talk about each answer together.':'مهارات للنمو مع الذكاء الاصطناعي. تعمل بدون إنترنت. للكبار: ناقشوا كل إجابة معًا.','← Back':'→ رجوع',
@@ -406,7 +424,7 @@ Object.assign(UI,LAR);
 const AMS='happy=ደስተኛ,surprised=የተገረመ,sad=ያዘነ,brave=ደፋር,sleepy=እንቅልፋም,loving=አፍቃሪ,curious=ጉጉ,excited=የተደሰተ,calm=ረጋ ያለ,silly=ቀልደኛ,shy=ዓይናፋር,proud=ኩሩ,giggly=ሳቂታ,cosy=ምቹ,hopeful=ተስፈኛ,dragon=ዘንዶ,unicorn=ዩኒኮርን,fairy=ፌሪ,tortoise=ኤሊ,bear=ድብ,fox=ቀበሮ,owl=ጉጉት,robot=ሮቦት,whale=ዓሣ ነባሪ,penguin=ፔንግዊን,octopus=ኦክቶፐስ,elephant=ዝሆን,butterfly=ቢራቢሮ,rabbit=ጥንቸል,cat=ድመት,puppy=ቡችላ,duck=ዳክዬ,castle=ቤተ መንግሥት,volcano=እሳተ ገሞራ,sea=ባሕር,forest=ጫካ,mountain=ተራራ,island=ደሴት,desert=በረሃ,lake=ሐይቅ,city=ከተማ,farm=እርሻ,beach=ባሕር ዳርቻ,cave=ዋሻ,garden=አትክልት ቦታ,meadow=ሜዳ,playground=መጫወቻ ሜዳ,jungle=ጥቅጥቅ ደን,space=ጠፈር,telescope=ቴሌስኮፕ,mixing=መቀላቀል,numbers=ቁጥሮች,globe=ዓለም,moon=ጨረቃ,seed=ዘር,rainbow=ቀስተ ደመና,magnet=ማግኔት,microscope=ማይክሮስኮፕ,energy=ኤሌክትሪክ,water=ውሃ,sound=ድምፅ,bee=ንብ,rock=ድንጋይ,gravity=የስበት ኃይል,light=ብርሃን,mystery=ምስጢራዊ ጉዳይ,quest=ጉዞ,puzzle=እንቆቅልሽ,team=የቡድን ሥራ,treasure=ሀብት,door=ሚስጥራዊ በር,rescue=ማዳን,race=ሩጫ,lost=የጠፋ ጓደኛ,invent=ፈጠራ,secret=ሚስጥር,party=ድግስ,balloon=ፊኛ,train=ባቡር,bike=ብስክሌት,kite=ካይት,book=መጽሐፍ,paint=ቀለም,ball=ኳስ,teddy=አሻንጉሊት ድብ,guitar=ጊታር,boat=ጀልባ,rocket=ሮኬት,drum=ከበሮ,cake=ኬክ,umbrella=ጃንጥላ,hat=ባርኔጣ,lantern=መብራት,sunny=ፀሐያማ,rainy=ዝናባማ,snowy=በረዶማ,windy=ነፋሻማ,starry=በከዋክብት የተሞላ,foggy=ጭጋጋማ,cloudy=ደመናማ,sunrise=የንጋት,sunset=ፀሐይ ስትጠልቅ,moonlit=በጨረቃ ብርሃን,frosty=ውርጭ,stormy=ነጎድጓዳማ,shooting=የሚወድቁ ከዋክብት';
 const AM={};AMS.split(',').forEach(p=>{const i=p.indexOf('=');AM[p.slice(0,i)]=p.slice(i+1)});
 const AMF={happy:'ደስታ',surprised:'መደነቅ',sad:'ሐዘን',brave:'ድፍረት',sleepy:'እንቅልፍ',loving:'ፍቅር',curious:'ጉጉት',excited:'መደሰት',calm:'መረጋጋት',silly:'ቀልድ',shy:'ዓይናፋርነት',proud:'ኩራት',giggly:'ሳቅ',cosy:'ሙቀት',hopeful:'ተስፋ'};
-const UIAM={'🤖 AI Lab':'🤖 የ AI ላብራቶሪ','⭐ Plans':'⭐ ዕቅዶች','🔄 Age':'🔄 ዕድሜ','For adults':'ለአዋቂዎች',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'አዋቂ፦ የልጁን የዕድሜ ቡድን ይምረጡ። እያንዳንዱ ቡድን የራሱ ምስሎች፣ የሰሌዳ መጠንና የተረት ዘይቤ አለው።','Ages 3–4':'ዕድሜ 3–4','Ages 5–7':'ዕድሜ 5–7','Ages 8–11':'ዕድሜ 8–11','Big pictures, short and repeating stories':'ትላልቅ ምስሎች፣ አጫጭርና ተደጋጋሚ ተረቶች','Stories, facts and activities':'ተረቶች፣ እውነታዎችና እንቅስቃሴዎች','Plots, puzzles and curriculum topics':'ሴራዎች፣ እንቆቅልሾችና የትምህርት ርዕሶች',
+const UIAM={'Grown-ups':'ለአዋቂዎች','Close':'ዝጋ','Grown-ups: press and hold ☰ to open the menu.':'አዋቂዎች፦ ምናሌውን ለመክፈት ☰ን ተጭነው ይያዙ።','🤖 AI Lab':'🤖 የ AI ላብራቶሪ','⭐ Plans':'⭐ ዕቅዶች','🔄 Age':'🔄 ዕድሜ','For adults':'ለአዋቂዎች',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'አዋቂ፦ የልጁን የዕድሜ ቡድን ይምረጡ። እያንዳንዱ ቡድን የራሱ ምስሎች፣ የሰሌዳ መጠንና የተረት ዘይቤ አለው።','Ages 3–4':'ዕድሜ 3–4','Ages 5–7':'ዕድሜ 5–7','Ages 8–11':'ዕድሜ 8–11','Big pictures, short and repeating stories':'ትላልቅ ምስሎች፣ አጫጭርና ተደጋጋሚ ተረቶች','Stories, facts and activities':'ተረቶች፣ እውነታዎችና እንቅስቃሴዎች','Plots, puzzles and curriculum topics':'ሴራዎች፣ እንቆቅልሾችና የትምህርት ርዕሶች',
 '🌙 Story':'🌙 ተረት','🔬 Learn':'🔬 ተማር','🌳 Outdoors':'🌳 ከቤት ውጭ','📖 Long story':'📖 ረጅም ተረት','🎓 Lessons':'🎓 ትምህርቶች','✨ Make it':'✨ ሥራው','✨ Thinking…':'✨ በማሰብ ላይ…','✨ Planning…':'✨ በማቀድ ላይ…','🎭 Dramatic':'🎭 ድራማዊ','🌙 Calm':'🌙 ረጋ ያለ',
 '🌙 Sleep timer: off':'🌙 የእንቅልፍ ሰዓት ቆጣሪ፦ ጠፍቷል','🌙 Sleep timer: 15 minutes':'🌙 የእንቅልፍ ሰዓት ቆጣሪ፦ 15 ደቂቃ','🌙 Sleep timer: 3 stories':'🌙 የእንቅልፍ ሰዓት ቆጣሪ፦ 3 ተረቶች','Goodnight':'ደህና እደሩ','Sleep timer finished.':'የእንቅልፍ ሰዓት ቆጣሪው ተጠናቋል።','Unlock (adult)':'ክፈት (አዋቂ)',
 'The voice did not start. Tap ▶ to hear the story.':'ድምፁ አልተጀመረም። ተረቱን ለመስማት ▶ ይንኩ።','No voice on this device, so it shows without sound.':'በዚህ መሣሪያ ላይ የአማርኛ ድምፅ የለም፤ ተረቱ ያለ ድምፅ ይታያል።',
@@ -620,6 +638,19 @@ function labReport(){const L=['3–4','5–7','8–11'];let tot=0,mx=LABS.length
 $('openAdult').addEventListener('click',labReport);
 $('labSnd').onclick=()=>{SND=!SND;store.set('nk_snd',SND);$('labSnd').textContent=SND?'🔊':'🔇'};$('labSnd').textContent=SND?'🔊':'🔇';
 
+
+/* ===== Grown-ups menu: press and hold to open (keyboard opens straight away) ===== */
+(function(){const mb=$('menuBtn'),gm=$('gmenu'),tip=$('menuTip');let ht=0,opened=false,tt=0;
+ const open=()=>{stop();gm.hidden=false;mb.setAttribute('aria-expanded','true');tip.hidden=true;$('gmClose').focus()};
+ const close=()=>{gm.hidden=true;mb.setAttribute('aria-expanded','false')};
+ mb.addEventListener('pointerdown',e=>{opened=false;clearTimeout(ht);ht=setTimeout(()=>{opened=true;open()},1200)});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>mb.addEventListener(ev,()=>clearTimeout(ht)));
+ mb.addEventListener('contextmenu',e=>e.preventDefault());
+ mb.addEventListener('click',e=>{if(e.detail===0){open();return}if(!opened){tip.hidden=false;clearTimeout(tt);tt=setTimeout(()=>tip.hidden=true,3000)}});
+ $('gmClose').onclick=close;$('gmScrim').onclick=close;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gm.hidden)close()});
+ gm.querySelectorAll('.list button,.out').forEach(b=>b.addEventListener('click',close,true));
+ window.NK_closeMenu=close})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 show('home');
 </script>
