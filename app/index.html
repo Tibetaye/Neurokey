@@ -63,7 +63,7 @@ header h1{font-size:26px}.small{font-size:14px;color:var(--mut)}
 .lock{position:fixed;inset:0;z-index:30;background:var(--night);color:var(--moon);display:grid;place-items:center;text-align:center;padding:20px}
 [hidden]{display:none!important}
 /* polish */
-.lq.e{direction:ltr;unicode-bidi:isolate}.gr{display:grid;gap:6px;max-width:300px;margin:12px auto;direction:ltr}.gc{aspect-ratio:1;border-radius:14px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:30px}.prog{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:48px;direction:ltr;margin:8px 0}.prog span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-size:20px}.rs{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;text-align:center}.rs .e{font-size:44px}.mrow{margin:10px 0;text-align:center}.mrow .small{display:block;font-weight:700}.lq{animation:pop .3s}.lq{font-size:21px;font-weight:800;text-align:center;margin:12px 0}.lq.e{font-size:42px;letter-spacing:6px}.lo{display:block;width:100%;margin:8px 0;font-size:19px;padding:14px;text-align:center}.lo.big{font-size:38px}.lo.ok{border-color:var(--place);background:color-mix(in srgb,var(--place) 20%,transparent)}.lo.no{border-color:var(--feel)}.fb{margin:10px 0;text-align:center;font-weight:700}
+.lq.e{direction:ltr;unicode-bidi:isolate}header{flex-wrap:wrap}header>span{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.lg{max-width:420px;margin:14px auto;display:grid;gap:10px}.lg input{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;opacity:.6}.lg .pill[disabled]{opacity:.5;cursor:not-allowed}.lg .note{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:10px 14px}.gr{display:grid;gap:6px;max-width:300px;margin:12px auto;direction:ltr}.gc{aspect-ratio:1;border-radius:14px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:30px}.prog{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:48px;direction:ltr;margin:8px 0}.prog span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-size:20px}.rs{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;text-align:center}.rs .e{font-size:44px}.mrow{margin:10px 0;text-align:center}.mrow .small{display:block;font-weight:700}.lq{animation:pop .3s}.lq{font-size:21px;font-weight:800;text-align:center;margin:12px 0}.lq.e{font-size:42px;letter-spacing:6px}.lo{display:block;width:100%;margin:8px 0;font-size:19px;padding:14px;text-align:center}.lo.big{font-size:38px}.lo.ok{border-color:var(--place);background:color-mix(in srgb,var(--place) 20%,transparent)}.lo.no{border-color:var(--feel)}.fb{margin:10px 0;text-align:center;font-weight:700}
 body{background:radial-gradient(900px 420px at 50% -100px,color-mix(in srgb,var(--char) 24%,transparent),transparent),radial-gradient(600px 320px at 100% 30%,color-mix(in srgb,var(--feel) 12%,transparent),transparent),var(--bg);background-attachment:fixed}
 header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px}header h1{font-size:28px;letter-spacing:.3px}
 .pill{box-shadow:0 3px 0 var(--line);transition:transform .15s,box-shadow .15s}.pill:hover{transform:translateY(-1px)}.pill:active{transform:translateY(2px);box-shadow:none}
@@ -86,7 +86,7 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </head>
 <body>
 <div class="wrap" id="app">
-<header><h1>🌙 Neurokey</h1><span><button class="pill" id="labBtn">🤖 AI Lab</button> <button class="pill" id="langBtn">🌍 العربية</button> <button class="pill" id="plansBtn">⭐ Plans</button> <button class="pill" id="chg" hidden>🔄 Age</button> <button class="pill" id="openAdult">For adults</button></span></header>
+<header><h1>🌙 Neurokey</h1><span><button class="pill" id="labBtn">🤖 AI Lab</button> <button class="pill" id="langBtn">🌍 العربية</button> <button class="pill" id="loginBtn">🔑 Sign in</button> <button class="pill" id="plansBtn">⭐ Plans</button> <button class="pill" id="chg" hidden>🔄 Age</button> <button class="pill" id="openAdult">For adults</button></span></header>
 
 <section id="home">
   <p class="small" style="text-align:center">Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.</p>
@@ -120,6 +120,18 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
  <p class="small" style="text-align:center">Skills for growing up with AI. Works without internet. Grown-ups: talk about each answer together.</p>
  <div class="modes" id="labTabs"></div><div class="modes" id="labLv"></div><div id="labMain"></div><div id="msnMain"></div>
  <div class="row"><button class="pill" id="labBack">← Back</button><button class="pill" id="labSnd" aria-label="Sound on or off">🔊</button></div>
+</section>
+<section id="login" hidden class="wrap">
+ <h2 style="text-align:center">🔑 Grown-up sign in</h2>
+ <p class="small" style="text-align:center"><b>Placeholder screen.</b> Accounts are not connected yet. Nothing here is saved or sent anywhere, and the fields are locked. Please do not enter a real password.</p>
+ <div class="lg">
+  <label class="small" for="lgE">Email</label><input id="lgE" type="text" placeholder="parent@example.com" disabled autocomplete="off">
+  <label class="small" for="lgP">Password</label><input id="lgP" type="text" placeholder="••••••••" disabled autocomplete="off">
+  <button class="pill" disabled>Sign in (coming soon)</button>
+  <button class="pill" disabled>Create a grown-up account (coming soon)</button>
+  <div class="note small">Planned: a grown-up account to keep progress across devices and manage settings. Children never sign in, and no child names or emails are collected.</div>
+  <button class="pill" id="lgGo" style="background:var(--ink);color:var(--bg)">Continue without an account</button>
+ </div>
 </section>
 <section id="plans" hidden class="wrap">
  <h2 style="text-align:center">⭐ Plans</h2>
@@ -198,7 +210,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let A=null,M='story',cat='feel',board=[],t0=0,tFirst=null,rec=null,sents=[],run=0,idx=0,paused=false,tm=null,timerMode=0,timerEnd=0,done=0,sample=null;
 let sessions=store.get('nk_sessions',[]),meta=store.get('nk_meta',{code:'P01',consent:false});
 const ag=()=>AGES[A],catOf=id=>Object.keys(ag().cats).find(k=>ag().cats[k].includes(id));
-function show(s){['home','build','out','plans','lab'].forEach(x=>$(x).hidden=x!==s);$('chg').hidden=s==='home';document.body.className=A?'a'+ag().lv:''}
+function show(s){['home','build','out','plans','lab','login'].forEach(x=>$(x).hidden=x!==s);$('chg').hidden=s==='home';document.body.className=A?'a'+ag().lv:''}
 
 $('ages').innerHTML=Object.entries(AGES).map(([k,a])=>`<button class="age" data-k="${k}"><i>${a.icon}</i><span><b>Ages ${a.n}</b><span class="small">${a.d}</span></span></button>`).join('');
 $('ages').onclick=e=>{const b=e.target.closest('.age');if(b){A=b.dataset.k;YR={tiny:0,mid:2,big:5}[A];TI=0;cat='feel';reset();show('build');draw()}};
@@ -576,6 +588,7 @@ $('msnMain').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)re
 function setTab(t){TAB=t;store.set('nk_tab',t);$('labTabs').innerHTML=[['msn','🧪 Missions'],['skl','🎯 Skill games']].map(([k,v])=>`<button class="pill" data-t="${k}" aria-pressed="${k===t}">${v}</button>`).join('');const m=t==='msn';$('msnMain').hidden=!m;$('labMain').hidden=m;$('labLv').hidden=m;if(m)msnHub();else labHome()}
 $('labTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)};
 $('labBtn').addEventListener('click',()=>setTab(TAB));
+$('loginBtn').onclick=()=>{stop();show('login')};$('lgGo').onclick=()=>show(A?'build':'home');
 function labReport(){const L=['3–4','5–7','8–11'];let tot=0,mx=LABS.length*3*3;
  $('labrep').innerHTML='<tr><th>Skill</th>'+L.map(x=>'<th>Ages '+x+'</th>').join('')+'</tr>'+LABS.map(s=>'<tr><td>'+s.i+' '+esc(s.n)+'</td>'+[0,1,2].map(l=>{const v=lp[s.k+l]||0;tot+=v;return'<td>'+(v?'⭐'.repeat(v):'-')+'</td>'}).join('')+'</tr>').join('');
  $('labsum').textContent='Total: '+tot+' of '+mx+' stars. Three stars means 90 percent or more right on a round. Saved on this device only. Missions completed: '+Object.keys(ms).length+' of '+MSN.reduce((a,l)=>a+l.m.length,0)+'.'}
