@@ -40,3 +40,10 @@ Paste them into `app/config.js`, commit and push. GitHub Pages redeploys in abou
 3. Supabase > Edge Functions: deploy `supabase/functions/ls-webhook/index.ts` with **Verify JWT off**. Secrets: `LS_SIGNING_SECRET` (any long random string you invent) and `LS_VARIANT_YEARLY` (the yearly variant id).
 4. Lemon Squeezy > Settings > Webhooks: URL `https://<project-ref>.supabase.co/functions/v1/ls-webhook`, same signing secret, events: all `subscription_*`.
 5. Test in Lemon Squeezy test mode with a test card before going live.
+
+### Trial-then-pay (how the lock works)
+- When `CHECKOUT_MONTHLY` and `CHECKOUT_YEARLY` in `app/config.js` are real links, a signed-in grown-up with no active trial or plan sees a full-screen "Start your free week" page and cannot use the app.
+- In Lemon Squeezy set a **7-day free trial** on both products (card required up front) and the confirmation redirect to the site URL.
+- Until those two links are filled in, billing is OFF and the app stays open (beta mode).
+- The plan is read from the `subscriptions` table (written only by the webhook). If the phone is offline the last good answer is trusted for 3 days.
+- Honest limit: this lock is in public browser code, so a technical person could bypass it. Real enforcement needs server-side checks on any paid AI features.
