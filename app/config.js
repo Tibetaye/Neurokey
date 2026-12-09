@@ -1,9 +1,5 @@
-/* Neurokey sign-in settings.
-   1. Create a free project at https://supabase.com
-   2. Project Settings > API: copy the Project URL and the "anon" (publishable) key.
-   3. Paste them below. The anon key is designed to be public.
-   NEVER paste the "service_role" or "secret" key here: anyone can read this file. */
+// Public values only (safe in the browser). NEVER put a secret / service_role key here.
 window.NEUROKEY_CONFIG = {
-  SUPABASE_URL: 'YOUR_SUPABASE_URL',
-  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_PUBLIC_KEY'
+  SUPABASE_URL: 'https://tkfouyygwdppakzggvzp.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_uBdJ8KmrPVqWQuk_-2JYGw_5x-FQWJY'
 };
