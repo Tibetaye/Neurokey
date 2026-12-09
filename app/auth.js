@@ -27,6 +27,7 @@
     $('gPass').value = '';
     var b = $('loginBtn');
     if (b) { b.hidden = false; b.textContent = '🚪 Sign out'; b.onclick = signOut; }
+    try { client.auth.getSession().then(function (r) { var u = r.data && r.data.session && r.data.session.user; if (window.NK_onAuth) window.NK_onAuth(client, u || null); }); } catch (e) {}
   }
   function setMode(m) {
     mode = m;
@@ -51,6 +52,7 @@
   }
   async function signOut() {
     try { await client.auth.signOut(); } catch (e) {}
+    if (window.NK_onAuth) window.NK_onAuth(client, null);
     lock(); setMode('in'); say('You are signed out.');
   }
   async function submit(ev) {

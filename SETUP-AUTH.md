@@ -32,3 +32,11 @@ Paste them into `app/config.js`, commit and push. GitHub Pages redeploys in abou
 - This is a client-side gate. It keeps casual visitors out, but the app files are public in the repository. Anyone who reads the code could view the app. A stronger design serves the content only after a server check.
 - Email sending: Supabase's built-in email is rate-limited and for testing. For real use set up your own email provider (SMTP) under **Authentication → SMTP**.
 - Complete `app/privacy.html` (it is a draft) and have it checked before real families sign up.
+
+---
+## Subscriptions (Lemon Squeezy)
+1. Supabase > SQL Editor: run `supabase/schema.sql` (creates `subscriptions`, readable only by its owner).
+2. Lemon Squeezy: create a store, then two subscription products (Family monthly £4.99, Family yearly £39.99, 7-day trial). Copy each product's checkout link into `app/config.js` (`CHECKOUT_MONTHLY`, `CHECKOUT_YEARLY`). Set each product's confirmation redirect to the site URL.
+3. Supabase > Edge Functions: deploy `supabase/functions/ls-webhook/index.ts` with **Verify JWT off**. Secrets: `LS_SIGNING_SECRET` (any long random string you invent) and `LS_VARIANT_YEARLY` (the yearly variant id).
+4. Lemon Squeezy > Settings > Webhooks: URL `https://<project-ref>.supabase.co/functions/v1/ls-webhook`, same signing secret, events: all `subscription_*`.
+5. Test in Lemon Squeezy test mode with a test card before going live.

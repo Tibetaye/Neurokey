@@ -145,10 +145,10 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </section>
 <section id="plans" hidden class="wrap">
  <h2 style="text-align:center">⭐ Plans</h2>
- <p class="small" style="text-align:center">Placeholder screen for testing. Prices are planning assumptions. No payment is taken and no card details are collected.</p>
+ <p class="small" style="text-align:center">Paid plans are bought by a grown-up on a secure checkout page run by our payment provider. Neurokey never sees or stores card details.</p>
  <p id="pmsg" class="small" style="text-align:center;font-weight:700"></p>
  <div class="cards" id="pcards"></div>
- <div id="gate" class="row" hidden><label for="gq">Grown-up check: what is 7 + 5?</label><input type="text" id="gq" inputmode="numeric" style="width:90px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><button class="pill" id="gok">Continue</button></div>
+ <div id="pgate" class="row" hidden><label for="gq">Grown-up check: what is 7 + 5?</label><input type="text" id="gq" inputmode="numeric" style="width:90px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><button class="pill" id="gok">Continue</button></div>
  <p id="pdone" class="small" style="text-align:center"></p><p id="pused" class="small" style="text-align:center"></p>
  <div class="row"><button class="pill" id="pback">Back to playing (test mode)</button></div>
 </section>
@@ -360,12 +360,12 @@ const FREE=5,PL={free:['Free','£0','5 stories a month|Starter pictures|1 child 
 let plan=store.get('nk_plan','free'),bypass=false,usage=store.get('nk_use',{m:'',n:0}),pend=null;
 const ym=()=>new Date().toISOString().slice(0,7),usedNow=()=>usage.m===ym()?usage.n:0;
 function bump(){if(usage.m!==ym())usage={m:ym(),n:0};usage.n++;store.set('nk_use',usage)}
-function planGate(){if(plan!=='free'||bypass||usedNow()<FREE)return false;showPlans();$('pmsg').textContent=`You have used ${FREE} of ${FREE} free stories this month.`;return true}
-function showPlans(){stop();$('pmsg').textContent='';$('pdone').textContent='';$('gate').hidden=true;
- $('pcards').innerHTML=Object.entries(PL).map(([k,p])=>`<div class="age" style="display:block"><b>${p[0]}${k===plan?' ✓':''}</b><div class="hd" style="font-size:22px">${p[1]}</div><div class="small">${p[2].split('|').join('<br>')}</div><button class="pill" data-p="${k}" style="margin-top:8px">${k===plan?'Current plan':k==='sc'?'Contact us':'Choose'}</button></div>`).join('');
+function planGate(){if(plan!=='free'||(bypass&&!(window.NK_BILLING&&NK_BILLING.on))||usedNow()<FREE)return false;showPlans();$('pmsg').textContent=`You have used ${FREE} of ${FREE} free stories this month.`;return true}
+function showPlans(){stop();$('pmsg').textContent='';$('pdone').textContent='';$('pgate').hidden=true;
+ $('pcards').innerHTML=Object.entries(PL).map(([k,p])=>`<div class="age" style="display:block"><b>${p[0]}${k===plan?' ✓':''}</b><div class="hd" style="font-size:22px">${p[1]}</div><div class="small">${p[2].split('|').join('<br>')}</div><button class="pill" data-p="${k}" style="margin-top:8px">${k===plan?'Current plan':k==='sc'?'Contact us':(window.NK_BILLING&&NK_BILLING.on&&plan!=='free'?'Manage subscription':'Subscribe')}</button></div>`).join('');
  $('pused').textContent=`Free stories used this month: ${usedNow()} of ${FREE}`;show('plans')}
 $('plansBtn').onclick=showPlans;
-$('pcards').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.dataset.p===plan)return;pend=b.dataset.p;$('gate').hidden=false;$('gq').value='';$('pdone').textContent=''};
+$('pcards').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const B=window.NK_BILLING;if(B&&B.on&&B.user){if(b.dataset.p==='fm'||b.dataset.p==='fy'){if(plan==='free')B.checkout(b.dataset.p);else B.manage();return}if(b.dataset.p==='sc'){location.href='mailto:hello@neurokey.app?subject=School%20licence';return}return}if(B&&!B.on&&(b.dataset.p==='fm'||b.dataset.p==='fy')){$('pdone').textContent='Paid plans are not open yet. Please check back soon.';return}if(b.dataset.p===plan)return;pend=b.dataset.p;$('pgate').hidden=false;$('gq').value='';$('pdone').textContent=''};
 $('gok').onclick=()=>{if($('gq').value.trim()!=='12'){$('pdone').textContent='Not quite. Ask a grown-up to help.';return}plan=pend;store.set('nk_plan',plan);showPlans();$('pdone').textContent='Saved on this device: '+PL[plan][0]+'. Payment is not connected yet, so nothing was charged. The live app would use Apple or Google in-app purchase, or a card payment provider.'};
 $('pback').onclick=()=>{bypass=true;show(A?'build':'home')};
 $('drama').onclick=()=>{DRAMA=!DRAMA;$('drama').setAttribute('aria-pressed',DRAMA);$('drama').textContent=DRAMA?'🎭 Dramatic':'🌙 Calm'};
@@ -625,6 +625,7 @@ show('home');
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
+<script src="billing.js"></script>
 <script src="auth.js"></script>
 </body>
 </html>
