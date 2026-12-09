@@ -90,6 +90,8 @@ header{align-items:center}.menuBtn{width:46px;height:46px;border-radius:50%;bord
 #ages .age:nth-child(1){--ac:#ffb23e}#ages .age:nth-child(2){--ac:#35c28a}#ages .age:nth-child(3){--ac:#5b8cff}
 #ages .age{border-color:color-mix(in srgb,var(--ac,var(--char)) 45%,var(--line))}#ages .age i{background:color-mix(in srgb,var(--ac,var(--char)) 22%,transparent)}
 @media(max-width:380px){.hello h2{font-size:26px}}
+.langRow{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}.langRow button{padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--line)}
+.langRow button[aria-pressed=true]{background:linear-gradient(135deg,var(--char),var(--plot));color:#fff;border-color:transparent}.ln::before{content:attr(data-n)}
 </style>
 <meta name="theme-color" content="#2a2354">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -119,6 +121,7 @@ header{align-items:center}.menuBtn{width:46px;height:46px;border-radius:50%;bord
 </nav>
 
 <section id="home">
+  <div class="langRow" id="langRow" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><span class="ln" data-n="English"></span></button><button data-l="ar" aria-pressed="false"><span class="ln" data-n="العربية"></span></button><button data-l="am" aria-pressed="false"><span class="ln" data-n="አማርኛ"></span></button></div>
   <div class="hello"><h2 class="hd">Who is Picking, Listening, Dreaming Today?</h2><p class="small">Grown-up: pick the child's age group. Each one has its own pictures, board size and story style.</p></div>
   <div class="cards" id="ages"></div>
   <h3 class="hd sec">Explore</h3>
@@ -485,7 +488,8 @@ const _tpl=tpl;tpl=function(o){if(LANG==='am')return tplAm(o);if(LANG!=='ar')ret
  const s1=`كان يا ما كان، ${v('عاش')} ${C} ${P}.`,s2=`وفي ذات مساء، ${v('شعر')} ${CD} ${F}!`,sky=o.sky[0]?`وكان الجو ${n(o.sky[0])}.`:'',it=o.item[0]?`ومع${pr} ${n(o.item[0])}.`:'',pl=o.plot[0]?`وكان في انتظار${pr} ${n(o.plot[0])}.`:'',yw=`ثم ${v('تثاءب')} ${CD} بهدوء.`,gn='تصبح على خير، وأحلام سعيدة.';
  const fb=lv===0?[s1,s2,sky||it,yw]:lv===1?[s1,s2,sky,it,yw,gn]:[s1,s2,pl,sky,it,`لكن ${CD} لم ${fem?'تستسلم':'يستسلم'}.`,'وفي النهاية، انتهت المغامرة بسلام وفرحة.',yw,gn];
  return{title:lv===2?`مغامرة ${f0?'ال'+n(f0):'اليراعة'} الكبيرة`:`قصة ${CD} قبل النوم`,sentences:fb.filter(Boolean)}};
-function setLang(l){LANG=l;store.set('nk_lang',l);const r=l==='ar';document.documentElement.lang={ar:'ar',am:'am',en:'en-GB'}[l]||'en-GB';document.documentElement.dir=r?'rtl':'ltr';Object.keys(ORIG).forEach(k=>{R[k][1]=r?AR[k].replace('*',''):l==='am'?(AM[k]||ORIG[k]):ORIG[k]});$('langBtn').textContent={en:'🌍 العربية',ar:'🌍 አማርኛ',am:'🌍 English'}[l]||'🌍 العربية';walk();if(A&&!$('build').hidden)draw()}
+function setLang(l){LANG=l;document.querySelectorAll('#langRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));store.set('nk_lang',l);const r=l==='ar';document.documentElement.lang={ar:'ar',am:'am',en:'en-GB'}[l]||'en-GB';document.documentElement.dir=r?'rtl':'ltr';Object.keys(ORIG).forEach(k=>{R[k][1]=r?AR[k].replace('*',''):l==='am'?(AM[k]||ORIG[k]):ORIG[k]});$('langBtn').textContent={en:'🌍 العربية',ar:'🌍 አማርኛ',am:'🌍 English'}[l]||'🌍 العربية';walk();if(A&&!$('build').hidden)draw()}
+$('langRow').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==LANG){stop();setLang(b.dataset.l)}};
 $('langBtn').onclick=()=>{stop();setLang({en:'ar',ar:'am',am:'en'}[LANG]||'en')};
 /* ===== AI Lab: offline skill games about AI ===== */
 const LABS=[{k:'pat',i:'🔁',n:'Spot the pattern',w:'AI learns by finding patterns in lots of examples.'},{k:'sort',i:'🧺',n:'Teach the sorter',w:'People label examples, and AI learns from them. Wrong labels teach it wrong things.'},{k:'ask',i:'✍️',n:'Ask clearly',w:'Clear instructions get better results from AI.'},{k:'chk',i:'🔎',n:'Check the facts',w:'AI can sound sure and still be wrong. Checking is a superpower.'},{k:'alg',i:'🪜',n:'Step by step',w:'An algorithm is a list of clear steps. Computers and AI follow them.'},{k:'safe',i:'🛡️',n:'Stay safe and kind',w:'Keep private things private, and ask a grown-up first.'}];
