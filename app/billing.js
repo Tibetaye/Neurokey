@@ -44,6 +44,26 @@
     if (on) { polls = 0; pollT = setInterval(function () { if (++polls > 24 || pw.hidden) return clearInterval(pollT); B.refresh(); }, 5000); }
   }
 
+  /* ---- Status banner under the header ---- */
+  function banner() {
+    var el = document.getElementById('planBanner');
+    if (!B.user) { if (el) el.hidden = true; return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'planBanner';
+      el.style.cssText = 'margin:0 auto;max-width:900px;padding:6px 14px;text-align:center;font-size:14px;font-weight:700;background:#ffe9a0;color:#4a3000;border-radius:0 0 14px 14px';
+      var h = document.querySelector('header'); h.parentNode.insertBefore(el, h.nextSibling);
+    }
+    var t;
+    if (!B.on) t = '🎁 Free early access. Paid plans are not open yet.';
+    else if (B.sub && B.sub.status === 'on_trial') {
+      var d = Math.max(0, Math.ceil((new Date(B.sub.renews_at) - Date.now()) / 864e5));
+      t = '🎁 Free trial: ' + d + (d === 1 ? ' day' : ' days') + ' left';
+    } else if (B.sub && B.sub.status === 'active') t = '⭐ Family plan active';
+    else if (B.sub && B.sub.status === 'cancelled') t = '⭐ Plan cancelled. Access continues until it ends.';
+    else { el.hidden = true; return; }
+    el.textContent = t; el.hidden = false;
+  }
+
   B.checkout = function (p) {
     if (!B.user || !ok(urls[p])) return;
     var u = urls[p] + (urls[p].indexOf('?') < 0 ? '?' : '&') +
@@ -67,13 +87,14 @@
         new Date(B.sub.ends_at) < new Date()) p = 'free';
     if (!(r && r.error)) { try { localStorage.setItem(ck, JSON.stringify({ plan: p, sub: B.sub, ts: Date.now() })); } catch (e) {} }
     plan = p; try { store.set('nk_plan', p); } catch (e) {}
-    paywall(B.on && p === 'free'); var pm = document.getElementById('pwMsg'); if (pm && p !== 'free') pm.textContent = '';
+    banner(); paywall(B.on && p === 'free'); var pm = document.getElementById('pwMsg'); if (pm && p !== 'free') pm.textContent = '';
     if (typeof showPlans === 'function' && !document.getElementById('plans').hidden) showPlans();
   };
 
   /* auth.js calls this after sign-in and on page load with a session */
   window.NK_onAuth = function (client, user) {
     B.client = client; B.user = user;
-    if (user) { paywall(true); var m = document.getElementById('pwMsg'); if (m) m.textContent = 'Checking your plan…'; B.refresh(); } else { plan = 'free'; paywall(false); }
+    if (user && !B.on) { banner(); return; }
+    if (user) { paywall(true); var m = document.getElementById('pwMsg'); if (m) m.textContent = 'Checking your plan…'; B.refresh(); } else { plan = 'free'; paywall(false); banner(); }
   };
 })();
