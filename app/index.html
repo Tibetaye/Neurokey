@@ -83,6 +83,16 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Neurokey"><meta name="description" content="Pick pictures, hear a story. Stories and AI skills for children aged 3 to 11.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(900px 420px at 50% -100px,color-mix(in srgb,var(--char) 30%,transparent),transparent),var(--bg);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 28px}
+#gate .in{max-width:420px;margin:0 auto;text-align:center}
+#gate .moon{font-size:64px}#gate form{display:grid;gap:10px;text-align:left;margin-top:12px}
+#gate input[type=email],#gate input[type=password]{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+#gate label{font-weight:700;font-size:15px}#gate .tabs2{display:flex;gap:8px;justify-content:center}
+#gate .go2{padding:14px;border-radius:999px;background:linear-gradient(135deg,var(--char),var(--plot));color:#fff;font:800 20px 'Baloo 2',sans-serif}
+#gate .go2[disabled]{opacity:.45;cursor:not-allowed}#gate .row2{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500}
+#gate .lnk{background:none;text-decoration:underline;color:var(--mut);font-size:14px;justify-self:start}
+</style>
 </head>
 <body>
 <div class="wrap" id="app">
@@ -155,6 +165,21 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </div></div>
 <div class="lock" id="lock" hidden><div><div style="font-size:90px">🌙</div><h2 style="font-size:40px">Goodnight</h2><p>Sleep timer finished.</p><button class="pill" id="unlock" style="color:#2a2354">Unlock (adult)</button></div></div>
 
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+ <div class="in">
+  <div class="moon">🌙</div><h1 id="gTitle" class="hd" style="font-size:32px">Neurokey</h1>
+  <p class="small">For grown-ups. Sign in or create an account to open the app for your child. Children do not sign in.</p>
+  <div class="tabs2"><button type="button" class="pill" id="gTabIn" aria-pressed="true">Sign in</button><button type="button" class="pill" id="gTabUp" aria-pressed="false">Create account</button></div>
+  <form id="gForm" novalidate>
+   <div id="gEmailRow"><label for="gEmail">Email</label><input id="gEmail" type="email" autocomplete="email" inputmode="email"></div>
+   <div><label for="gPass" id="gPassLabel">Password</label><input id="gPass" type="password" autocomplete="current-password" minlength="8"></div>
+   <div class="row2" id="gConsentRow" hidden><input type="checkbox" id="gConsent"><label for="gConsent" style="font-weight:500">I am a parent or carer aged 18 or over, and I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</label></div>
+   <button class="go2" id="gSubmit" type="submit">Sign in</button>
+   <button class="lnk" id="gForgot" type="button">Forgot password?</button>
+   <p id="gMsg" class="small" role="status" aria-live="polite" style="text-align:center;font-weight:700"></p>
+  </form>
+ </div>
+</div>
 <script>
 /* Every picture is a system emoji: no image files to download, so the whole app loads as one small file. */
 const R={happy:['😊','happy','happy'],surprised:['😲','surprised','surprised'],sad:['😢','sad','a little sad'],brave:['💪','brave','brave'],sleepy:['😴','sleepy','sleepy'],loving:['🥰','loving','full of love'],curious:['🤔','curious','curious'],excited:['🥳','excited','excited'],
@@ -598,5 +623,8 @@ $('labSnd').onclick=()=>{SND=!SND;store.set('nk_snd',SND);$('labSnd').textConten
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 show('home');
 </script>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>

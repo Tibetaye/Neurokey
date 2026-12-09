@@ -7,6 +7,9 @@ Picture-based stories and AI skills for children aged 3 to 11. Single-page web a
 - AI Lab: 6 themed labs with 3 missions each, plus 9 skill games
 - Grown-up panel for test sessions (participant codes, no child names) with CSV export
 
+## Sign-up (required)
+The app is covered by a grown-up sign-in screen (Supabase email + password). Until `app/config.js` has your Supabase details it stays locked. Follow [SETUP-AUTH.md](SETUP-AUTH.md). `app/privacy.html` is a draft that needs review.
+
 ## Run it
 ```
 npm start        # serves ./app at http://localhost:8080

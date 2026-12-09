@@ -1,0 +1,34 @@
+# Turn on sign-up (Supabase)
+
+Until this is done the live app shows "Setup needed" and stays locked. That is deliberate.
+
+## 1. Create the project
+1. Go to https://supabase.com, sign in, **New project**. Pick a region close to your users (for UK families, London).
+2. Wait a minute for it to start.
+
+## 2. Set up email sign-in
+1. **Authentication → Providers → Email**: keep it enabled. Keep **Confirm email** ON.
+2. **Authentication → Sign In / Providers → Email → minimum password length**: set 8 or more. Turn on leaked-password protection if your plan offers it.
+3. **Authentication → URL Configuration**:
+   - Site URL: `https://tibetaye.github.io/Neurokey/`
+   - Redirect URLs: add the same address.
+4. Optional but wise: enable CAPTCHA (**Authentication → Attack Protection**) to stop bots.
+
+## 3. Copy two values into `app/config.js`
+**Project Settings → API** (or **API Keys**):
+- **Project URL**, like `https://abcd1234.supabase.co`
+- the **anon / publishable** key
+
+Paste them into `app/config.js`, commit and push. GitHub Pages redeploys in about a minute.
+
+> **Never** put the `service_role` or secret key in this repo. This repository is public, so anyone could read it.
+
+## 4. Test it
+1. Open the site, choose **Create account**, tick the box, and sign up with your own email.
+2. Click the link in the confirmation email. You should return to the app.
+3. Sign out (🚪 button) and sign in again. Try **Forgot password?** too.
+
+## Limits to know about
+- This is a client-side gate. It keeps casual visitors out, but the app files are public in the repository. Anyone who reads the code could view the app. A stronger design serves the content only after a server check.
+- Email sending: Supabase's built-in email is rate-limited and for testing. For real use set up your own email provider (SMTP) under **Authentication → SMTP**.
+- Complete `app/privacy.html` (it is a draft) and have it checked before real families sign up.
