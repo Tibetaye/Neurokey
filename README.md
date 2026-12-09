@@ -1,4 +1,4 @@
-# Meta-Neurokey
+# Neurokey
 
 Picture-based stories and AI skills for children aged 3 to 11. Single-page web app (PWA) that works offline.
 

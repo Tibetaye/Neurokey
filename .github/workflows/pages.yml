@@ -1,4 +1,4 @@
-name: Deploy Meta-Neurokey to GitHub Pages
+name: Deploy Neurokey to GitHub Pages
 on:
   push:
     branches: [main]
