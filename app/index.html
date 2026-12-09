@@ -78,6 +78,18 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 .cb{background:linear-gradient(135deg,var(--char),var(--plot));color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--char) 80%,transparent)}.cb.alt{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 .lock{background:radial-gradient(circle at 20% 20%,#3b3590,transparent 40%),radial-gradient(circle at 80% 70%,#5b3a8f,transparent 40%),var(--night)}
 .stat,.panel input[type=text],.panel textarea{box-shadow:0 2px 0 var(--line)}
+
+header{align-items:center}.menuBtn{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;box-shadow:0 3px 0 var(--line)}
+.menu{position:fixed;top:64px;right:max(12px,calc(50% - 368px));z-index:30;display:grid;gap:4px;min-width:210px;padding:8px;border-radius:20px;background:var(--card);border:2px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+.menu[hidden]{display:none}.mi{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;font-weight:800;font-size:17px}.mi:hover,.mi:focus-visible{background:color-mix(in srgb,var(--char) 14%,transparent)}.mi[hidden]{display:none}
+.hello{text-align:center;margin:8px 0 14px}.hello h2{font-size:30px;line-height:1.15}.hello .small{margin:6px auto 0;max-width:34ch}
+.sec{font-size:20px;margin:22px 4px 8px;color:var(--mut)}
+.explore{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:26px;color:#fff;background:linear-gradient(135deg,var(--char),var(--plot));box-shadow:0 14px 28px -14px color-mix(in srgb,var(--char) 70%,transparent)}
+.explore i{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.22);font-size:36px;font-style:normal}
+.explore b{display:block;font:800 24px 'Baloo 2',sans-serif}.explore .small{color:rgba(255,255,255,.9)}.explore em{margin-left:auto;font-size:34px;font-style:normal;opacity:.85}
+#ages .age:nth-child(1){--ac:#ffb23e}#ages .age:nth-child(2){--ac:#35c28a}#ages .age:nth-child(3){--ac:#5b8cff}
+#ages .age{border-color:color-mix(in srgb,var(--ac,var(--char)) 45%,var(--line))}#ages .age i{background:color-mix(in srgb,var(--ac,var(--char)) 22%,transparent)}
+@media(max-width:380px){.hello h2{font-size:26px}}
 </style>
 <meta name="theme-color" content="#2a2354">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -96,11 +108,21 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </head>
 <body>
 <div class="wrap" id="app">
-<header><h1 style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)">Neurokey</h1><span><button class="pill" id="labBtn">🤖 AI Lab</button> <button class="pill" id="langBtn">🌍 العربية</button> <button class="pill" id="loginBtn">🔑 Sign in</button> <button class="pill" id="plansBtn">⭐ Plans</button> <button class="pill" id="chg" hidden>🔄 Age</button> <button class="pill" id="openAdult">For adults</button></span></header>
+<header><h1 style="display:flex;align-items:center;gap:10px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)">Neurokey</h1><button class="menuBtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
+<nav class="menu" id="menu" hidden aria-label="Menu">
+ <button class="mi" id="chg" hidden>🔄 Age</button>
+ <button class="mi" id="menuLab">🤖 AI Lab</button>
+ <button class="mi" id="plansBtn">⭐ Plans</button>
+ <button class="mi" id="langBtn">🌍 العربية</button>
+ <button class="mi" id="openAdult">For adults</button>
+ <button class="mi" id="loginBtn">🔑 Sign in</button>
+</nav>
 
 <section id="home">
-  <p class="small" style="text-align:center">Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.</p>
+  <div class="hello"><h2 class="hd">Who is playing today?</h2><p class="small">Grown-up: pick the child's age group. Each one has its own pictures, board size and story style.</p></div>
   <div class="cards" id="ages"></div>
+  <h3 class="hd sec">Explore</h3>
+  <button class="explore" id="exLab"><i>🤖</i><span><b>AI Lab</b><span class="small">Learn how AI works with games and missions</span></span><em>›</em></button>
 </section>
 
 <section id="build" hidden>
@@ -369,11 +391,17 @@ $('pcards').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const 
 $('gok').onclick=()=>{if($('gq').value.trim()!=='12'){$('pdone').textContent='Not quite. Ask a grown-up to help.';return}plan=pend;store.set('nk_plan',plan);showPlans();$('pdone').textContent='Saved on this device: '+PL[plan][0]+'. Payment is not connected yet, so nothing was charged. The live app would use Apple or Google in-app purchase, or a card payment provider.'};
 $('pback').onclick=()=>{bypass=true;show(A?'build':'home')};
 $('drama').onclick=()=>{DRAMA=!DRAMA;$('drama').setAttribute('aria-pressed',DRAMA);$('drama').textContent=DRAMA?'🎭 Dramatic':'🌙 Calm'};
+
+/* ===== home menu ===== */
+(function(){const mb=$('menuBtn'),mn=$('menu');const set=o=>{mn.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
+mb.onclick=e=>{e.stopPropagation();set(mn.hidden)};mn.addEventListener('click',e=>{if(e.target.closest('.mi'))set(false)});
+document.addEventListener('click',e=>{if(!mn.hidden&&!e.target.closest('#menu'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+$('menuLab').onclick=()=>$('exLab').click()})();
 /* ===== Arabic (RTL) support ===== */
 let LANG=store.get('nk_lang','en');
 const ARS='happy=سعادة,surprised=دهشة,sad=حزن,brave=شجاعة,sleepy=نعاس,loving=حب,curious=فضول,excited=حماس,calm=هدوء,silly=مرح,shy=خجل,proud=فخر,giggly=ضحك,cosy=دفء,hopeful=أمل,dragon=تنين,unicorn=يونيكورن,fairy=جنية*,tortoise=سلحفاة*,bear=دب,fox=ثعلب,owl=بومة*,robot=روبوت,whale=حوت,penguin=بطريق,octopus=أخطبوط,elephant=فيل,butterfly=فراشة*,rabbit=أرنب,cat=قطة*,puppy=جرو,duck=بطة*,castle=قلعة,volcano=بركان,sea=بحر,forest=غابة,mountain=جبل,island=جزيرة,space=فضاء,desert=صحراء,lake=بحيرة,city=مدينة,farm=مزرعة,beach=شاطئ,cave=كهف,garden=حديقة,meadow=مرج,playground=ملعب,jungle=أدغال,telescope=تلسكوب,mixing=خلط,numbers=أعداد,globe=كرة أرضية,moon=قمر,seed=بذرة,rainbow=قوس قزح,magnet=مغناطيس,microscope=مجهر,energy=كهرباء,water=ماء,sound=صوت,bee=نحل,rock=صخور,gravity=جاذبية,light=ضوء,mystery=لغز,quest=مهمة,puzzle=أحجية,team=عمل جماعي,treasure=كنز,door=باب سري,rescue=إنقاذ,race=سباق,lost=صديق ضائع,invent=اختراع,secret=سر,party=حفلة,balloon=بالون,train=قطار,bike=دراجة,kite=طائرة ورقية,book=كتاب,paint=ألوان,ball=كرة,teddy=دبدوب,guitar=غيتار,boat=قارب,rocket=صاروخ,drum=طبل,cake=كعكة,umbrella=مظلة,hat=قبعة,lantern=فانوس,sunny=مشمسًا,rainy=ماطرًا,snowy=ثلجيًا,windy=عاصفًا,starry=مرصّعًا بالنجوم,foggy=ضبابيًا,cloudy=غائمًا,sunrise=صباحيًا,sunset=ذهبيًا,moonlit=مقمرًا,frosty=باردًا,stormy=رعديًا,shooting=مليئًا بالشهب';
 const AR={},ORIG={};ARS.split(',').forEach(p=>{const i=p.indexOf('=');AR[p.slice(0,i)]=p.slice(i+1)});Object.keys(AR).forEach(k=>{if(R[k])ORIG[k]=R[k][1]});
-const UI={'🤖 AI Lab':'🤖 مختبر الذكاء الاصطناعي','⭐ Plans':'⭐ الخطط','🔄 Age':'🔄 العمر','For adults':'للبالغين',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'للكبار: اختاروا الفئة العمرية للطفل. لكل فئة صورها وحجم لوحتها وأسلوب قصصها.','Ages 3–4':'الأعمار 3–4','Ages 5–7':'الأعمار 5–7','Ages 8–11':'الأعمار 8–11','Big pictures, short and repeating stories':'صور كبيرة وقصص قصيرة ومتكررة','Stories, facts and activities':'قصص ومعلومات وأنشطة','Plots, puzzles and curriculum topics':'حبكات وألغاز ومواضيع دراسية','🌙 Story':'🌙 قصة','🔬 Learn':'🔬 تعلّم','🌳 Outdoors':'🌳 في الخارج','📖 Long story':'📖 قصة طويلة','🎓 Lessons':'🎓 دروس','✨ Make it':'✨ اصنعها','✨ Thinking…':'✨ جارٍ التفكير…','✨ Planning…':'✨ جارٍ التخطيط…','🎭 Dramatic':'🎭 درامي','🌙 Calm':'🌙 هادئ','🌙 Sleep timer: off':'🌙 مؤقت النوم: متوقف','🌙 Sleep timer: 15 minutes':'🌙 مؤقت النوم: 15 دقيقة','🌙 Sleep timer: 3 stories':'🌙 مؤقت النوم: 3 قصص','Goodnight':'تصبحون على خير','Sleep timer finished.':'انتهى مؤقت النوم.','Unlock (adult)':'فتح القفل (للبالغين)','The voice did not start. Tap ▶ to hear the story.':'لم يبدأ الصوت. اضغط ▶ لسماع القصة.','No voice on this device, so it shows without sound.':'لا يوجد صوت على هذا الجهاز، لذا تُعرض القصة بدون صوت.'};
+const UI={'Who is playing today?':'من يلعب اليوم؟','Explore':'استكشف','Learn how AI works with games and missions':'تعلّم كيف يعمل الذكاء الاصطناعي بالألعاب والمهام',"Grown-up: pick the child's age group. Each one has its own pictures, board size and story style.":'للكبار: اختر الفئة العمرية للطفل. لكل فئة صورها وحجم لوحتها وأسلوب قصصها.','AI Lab':'مختبر الذكاء الاصطناعي','🤖 AI Lab':'🤖 مختبر الذكاء الاصطناعي','⭐ Plans':'⭐ الخطط','🔄 Age':'🔄 العمر','For adults':'للبالغين',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'للكبار: اختاروا الفئة العمرية للطفل. لكل فئة صورها وحجم لوحتها وأسلوب قصصها.','Ages 3–4':'الأعمار 3–4','Ages 5–7':'الأعمار 5–7','Ages 8–11':'الأعمار 8–11','Big pictures, short and repeating stories':'صور كبيرة وقصص قصيرة ومتكررة','Stories, facts and activities':'قصص ومعلومات وأنشطة','Plots, puzzles and curriculum topics':'حبكات وألغاز ومواضيع دراسية','🌙 Story':'🌙 قصة','🔬 Learn':'🔬 تعلّم','🌳 Outdoors':'🌳 في الخارج','📖 Long story':'📖 قصة طويلة','🎓 Lessons':'🎓 دروس','✨ Make it':'✨ اصنعها','✨ Thinking…':'✨ جارٍ التفكير…','✨ Planning…':'✨ جارٍ التخطيط…','🎭 Dramatic':'🎭 درامي','🌙 Calm':'🌙 هادئ','🌙 Sleep timer: off':'🌙 مؤقت النوم: متوقف','🌙 Sleep timer: 15 minutes':'🌙 مؤقت النوم: 15 دقيقة','🌙 Sleep timer: 3 stories':'🌙 مؤقت النوم: 3 قصص','Goodnight':'تصبحون على خير','Sleep timer finished.':'انتهى مؤقت النوم.','Unlock (adult)':'فتح القفل (للبالغين)','The voice did not start. Tap ▶ to hear the story.':'لم يبدأ الصوت. اضغط ▶ لسماع القصة.','No voice on this device, so it shows without sound.':'لا يوجد صوت على هذا الجهاز، لذا تُعرض القصة بدون صوت.'};
 
 const LD=['Data is the examples AI learns from. Better, more varied data helps it learn better.','If AI only learns from some examples or people, it can get others wrong. Everyone should be included.','AI can make things that look real. Ask a grown-up, look closely and check another source.'];
 const LAR={'Skills for growing up with AI. Works without internet. Grown-ups: talk about each answer together.':'مهارات للنمو مع الذكاء الاصطناعي. تعمل بدون إنترنت. للكبار: ناقشوا كل إجابة معًا.','← Back':'→ رجوع',
@@ -406,7 +434,7 @@ Object.assign(UI,LAR);
 const AMS='happy=ደስተኛ,surprised=የተገረመ,sad=ያዘነ,brave=ደፋር,sleepy=እንቅልፋም,loving=አፍቃሪ,curious=ጉጉ,excited=የተደሰተ,calm=ረጋ ያለ,silly=ቀልደኛ,shy=ዓይናፋር,proud=ኩሩ,giggly=ሳቂታ,cosy=ምቹ,hopeful=ተስፈኛ,dragon=ዘንዶ,unicorn=ዩኒኮርን,fairy=ፌሪ,tortoise=ኤሊ,bear=ድብ,fox=ቀበሮ,owl=ጉጉት,robot=ሮቦት,whale=ዓሣ ነባሪ,penguin=ፔንግዊን,octopus=ኦክቶፐስ,elephant=ዝሆን,butterfly=ቢራቢሮ,rabbit=ጥንቸል,cat=ድመት,puppy=ቡችላ,duck=ዳክዬ,castle=ቤተ መንግሥት,volcano=እሳተ ገሞራ,sea=ባሕር,forest=ጫካ,mountain=ተራራ,island=ደሴት,desert=በረሃ,lake=ሐይቅ,city=ከተማ,farm=እርሻ,beach=ባሕር ዳርቻ,cave=ዋሻ,garden=አትክልት ቦታ,meadow=ሜዳ,playground=መጫወቻ ሜዳ,jungle=ጥቅጥቅ ደን,space=ጠፈር,telescope=ቴሌስኮፕ,mixing=መቀላቀል,numbers=ቁጥሮች,globe=ዓለም,moon=ጨረቃ,seed=ዘር,rainbow=ቀስተ ደመና,magnet=ማግኔት,microscope=ማይክሮስኮፕ,energy=ኤሌክትሪክ,water=ውሃ,sound=ድምፅ,bee=ንብ,rock=ድንጋይ,gravity=የስበት ኃይል,light=ብርሃን,mystery=ምስጢራዊ ጉዳይ,quest=ጉዞ,puzzle=እንቆቅልሽ,team=የቡድን ሥራ,treasure=ሀብት,door=ሚስጥራዊ በር,rescue=ማዳን,race=ሩጫ,lost=የጠፋ ጓደኛ,invent=ፈጠራ,secret=ሚስጥር,party=ድግስ,balloon=ፊኛ,train=ባቡር,bike=ብስክሌት,kite=ካይት,book=መጽሐፍ,paint=ቀለም,ball=ኳስ,teddy=አሻንጉሊት ድብ,guitar=ጊታር,boat=ጀልባ,rocket=ሮኬት,drum=ከበሮ,cake=ኬክ,umbrella=ጃንጥላ,hat=ባርኔጣ,lantern=መብራት,sunny=ፀሐያማ,rainy=ዝናባማ,snowy=በረዶማ,windy=ነፋሻማ,starry=በከዋክብት የተሞላ,foggy=ጭጋጋማ,cloudy=ደመናማ,sunrise=የንጋት,sunset=ፀሐይ ስትጠልቅ,moonlit=በጨረቃ ብርሃን,frosty=ውርጭ,stormy=ነጎድጓዳማ,shooting=የሚወድቁ ከዋክብት';
 const AM={};AMS.split(',').forEach(p=>{const i=p.indexOf('=');AM[p.slice(0,i)]=p.slice(i+1)});
 const AMF={happy:'ደስታ',surprised:'መደነቅ',sad:'ሐዘን',brave:'ድፍረት',sleepy:'እንቅልፍ',loving:'ፍቅር',curious:'ጉጉት',excited:'መደሰት',calm:'መረጋጋት',silly:'ቀልድ',shy:'ዓይናፋርነት',proud:'ኩራት',giggly:'ሳቅ',cosy:'ሙቀት',hopeful:'ተስፋ'};
-const UIAM={'🤖 AI Lab':'🤖 የ AI ላብራቶሪ','⭐ Plans':'⭐ ዕቅዶች','🔄 Age':'🔄 ዕድሜ','For adults':'ለአዋቂዎች',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'አዋቂ፦ የልጁን የዕድሜ ቡድን ይምረጡ። እያንዳንዱ ቡድን የራሱ ምስሎች፣ የሰሌዳ መጠንና የተረት ዘይቤ አለው።','Ages 3–4':'ዕድሜ 3–4','Ages 5–7':'ዕድሜ 5–7','Ages 8–11':'ዕድሜ 8–11','Big pictures, short and repeating stories':'ትላልቅ ምስሎች፣ አጫጭርና ተደጋጋሚ ተረቶች','Stories, facts and activities':'ተረቶች፣ እውነታዎችና እንቅስቃሴዎች','Plots, puzzles and curriculum topics':'ሴራዎች፣ እንቆቅልሾችና የትምህርት ርዕሶች',
+const UIAM={'Who is playing today?':'ዛሬ ማን ይጫወታል?','Explore':'ያስሱ','Learn how AI works with games and missions':'AI እንዴት እንደሚሰራ በጨዋታዎችና በተልዕኮዎች ይማሩ',"Grown-up: pick the child's age group. Each one has its own pictures, board size and story style.":'ለአዋቂዎች፦ የልጁን የዕድሜ ቡድን ይምረጡ። እያንዳንዱ የራሱ ሥዕሎች፣ የሰሌዳ መጠንና የተረት ዘይቤ አለው።','AI Lab':'የ AI ላብራቶሪ','🤖 AI Lab':'🤖 የ AI ላብራቶሪ','⭐ Plans':'⭐ ዕቅዶች','🔄 Age':'🔄 ዕድሜ','For adults':'ለአዋቂዎች',"Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.":'አዋቂ፦ የልጁን የዕድሜ ቡድን ይምረጡ። እያንዳንዱ ቡድን የራሱ ምስሎች፣ የሰሌዳ መጠንና የተረት ዘይቤ አለው።','Ages 3–4':'ዕድሜ 3–4','Ages 5–7':'ዕድሜ 5–7','Ages 8–11':'ዕድሜ 8–11','Big pictures, short and repeating stories':'ትላልቅ ምስሎች፣ አጫጭርና ተደጋጋሚ ተረቶች','Stories, facts and activities':'ተረቶች፣ እውነታዎችና እንቅስቃሴዎች','Plots, puzzles and curriculum topics':'ሴራዎች፣ እንቆቅልሾችና የትምህርት ርዕሶች',
 '🌙 Story':'🌙 ተረት','🔬 Learn':'🔬 ተማር','🌳 Outdoors':'🌳 ከቤት ውጭ','📖 Long story':'📖 ረጅም ተረት','🎓 Lessons':'🎓 ትምህርቶች','✨ Make it':'✨ ሥራው','✨ Thinking…':'✨ በማሰብ ላይ…','✨ Planning…':'✨ በማቀድ ላይ…','🎭 Dramatic':'🎭 ድራማዊ','🌙 Calm':'🌙 ረጋ ያለ',
 '🌙 Sleep timer: off':'🌙 የእንቅልፍ ሰዓት ቆጣሪ፦ ጠፍቷል','🌙 Sleep timer: 15 minutes':'🌙 የእንቅልፍ ሰዓት ቆጣሪ፦ 15 ደቂቃ','🌙 Sleep timer: 3 stories':'🌙 የእንቅልፍ ሰዓት ቆጣሪ፦ 3 ተረቶች','Goodnight':'ደህና እደሩ','Sleep timer finished.':'የእንቅልፍ ሰዓት ቆጣሪው ተጠናቋል።','Unlock (adult)':'ክፈት (አዋቂ)',
 'The voice did not start. Tap ▶ to hear the story.':'ድምፁ አልተጀመረም። ተረቱን ለመስማት ▶ ይንኩ።','No voice on this device, so it shows without sound.':'በዚህ መሣሪያ ላይ የአማርኛ ድምፅ የለም፤ ተረቱ ያለ ድምፅ ይታያል።',
@@ -505,7 +533,7 @@ $('labMain').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d
  if(it.steps){const j=+d.o;if(j===LB.ord.length){tone(true);LB.ord.push(j);b.disabled=true;b.classList.add('ok');b.textContent=LB.ord.length+'. '+b.textContent;if(LB.ord.length===it.steps.length){if(!LB.err)LB.sc++;$('fb').innerHTML=(LB.err?'💡 ':'✅ ')+it.e+nxt}}else{tone(false);LB.err=true;$('fb').textContent='Not that one yet. Which step comes next?';b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}return}
  if(d.j===undefined)return;const j=+d.j;document.querySelectorAll('.lo').forEach(x=>x.disabled=true);tone(j===it.a);b.classList.add(j===it.a?'ok':'no');if(j!==it.a)document.querySelector(`.lo[data-j='${it.a}']`).classList.add('ok');else LB.sc++;$('fb').innerHTML=(j===it.a?'✅ ':'💡 ')+it.e+nxt};
 $('labLv').onclick=e=>{const b=e.target.closest('[data-lv]');if(b){LV=+b.dataset.lv;labHome()}};
-$('labBtn').onclick=()=>{stop();if(A)LV={tiny:0,mid:1,big:2}[A];show('lab');labHome()};$('labBack').onclick=()=>show(A?'build':'home');
+$('exLab').onclick=()=>{stop();if(A)LV={tiny:0,mid:1,big:2}[A];show('lab');labHome()};$('labBack').onclick=()=>show(A?'build':'home');
 if(LANG==='ar'||LANG==='am')setLang(LANG);
 
 
@@ -612,7 +640,7 @@ $('msnMain').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)re
   if(d.act==='retrain'){MS.tr=[];MS.res=null;MS.ok=false;msnStep();return}}};
 function setTab(t){TAB=t;store.set('nk_tab',t);$('labTabs').innerHTML=[['msn','🧪 Missions'],['skl','🎯 Skill games']].map(([k,v])=>`<button class="pill" data-t="${k}" aria-pressed="${k===t}">${v}</button>`).join('');const m=t==='msn';$('msnMain').hidden=!m;$('labMain').hidden=m;$('labLv').hidden=m;if(m)msnHub();else labHome()}
 $('labTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)};
-$('labBtn').addEventListener('click',()=>setTab(TAB));
+$('exLab').addEventListener('click',()=>setTab(TAB));
 $('loginBtn').onclick=()=>{stop();show('login')};$('lgGo').onclick=()=>show(A?'build':'home');
 function labReport(){const L=['3–4','5–7','8–11'];let tot=0,mx=LABS.length*3*3;
  $('labrep').innerHTML='<tr><th>Skill</th>'+L.map(x=>'<th>Ages '+x+'</th>').join('')+'</tr>'+LABS.map(s=>'<tr><td>'+s.i+' '+esc(s.n)+'</td>'+[0,1,2].map(l=>{const v=lp[s.k+l]||0;tot+=v;return'<td>'+(v?'⭐'.repeat(v):'-')+'</td>'}).join('')+'</tr>').join('');
