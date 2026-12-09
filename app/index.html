@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Neurokey</title>
+<title>Meta-Neurokey</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap">
 <style>
 :root{--bg:#fff7e6;--ink:#2a2354;--mut:#6b6490;--card:#fff;--line:#e4dcf7;--feel:#ff7a6b;--char:#8b6cff;--place:#1fa892;--sci:#f2a410;--plot:#e0569a;--night:#2a2354;--moon:#fff3c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -81,7 +81,7 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </style>
 <meta name="theme-color" content="#2a2354">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Neurokey"><meta name="description" content="Pick pictures, hear a story. Stories and AI skills for children aged 3 to 11.">
+<meta name="apple-mobile-web-app-title" content="Meta-Neurokey"><meta name="description" content="Pick pictures, hear a story. Stories and AI skills for children aged 3 to 11.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-180.png">
 <style>
 #gate{position:fixed;inset:0;z-index:50;background:radial-gradient(900px 420px at 50% -100px,color-mix(in srgb,var(--char) 30%,transparent),transparent),var(--bg);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 28px}
@@ -96,7 +96,7 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </head>
 <body>
 <div class="wrap" id="app">
-<header><h1 style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)">Neurokey</h1><span><button class="pill" id="labBtn">🤖 AI Lab</button> <button class="pill" id="langBtn">🌍 العربية</button> <button class="pill" id="loginBtn">🔑 Sign in</button> <button class="pill" id="plansBtn">⭐ Plans</button> <button class="pill" id="chg" hidden>🔄 Age</button> <button class="pill" id="openAdult">For adults</button></span></header>
+<header><h1 style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)">Meta-Neurokey</h1><span><button class="pill" id="labBtn">🤖 AI Lab</button> <button class="pill" id="langBtn">🌍 العربية</button> <button class="pill" id="loginBtn">🔑 Sign in</button> <button class="pill" id="plansBtn">⭐ Plans</button> <button class="pill" id="chg" hidden>🔄 Age</button> <button class="pill" id="openAdult">For adults</button></span></header>
 
 <section id="home">
   <p class="small" style="text-align:center">Grown-up: choose the child's age group. Each group has its own pictures, board size and story style.</p>
@@ -145,7 +145,7 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 </section>
 <section id="plans" hidden class="wrap">
  <h2 style="text-align:center">⭐ Plans</h2>
- <p class="small" style="text-align:center">Paid plans are bought by a grown-up on a secure checkout page run by our payment provider. Neurokey never sees or stores card details.</p>
+ <p class="small" style="text-align:center">Paid plans are bought by a grown-up on a secure checkout page run by our payment provider. Meta-Neurokey never sees or stores card details.</p>
  <p id="pmsg" class="small" style="text-align:center;font-weight:700"></p>
  <div class="cards" id="pcards"></div>
  <div id="pgate" class="row" hidden><label for="gq">Grown-up check: what is 7 + 5?</label><input type="text" id="gq" inputmode="numeric" style="width:90px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><button class="pill" id="gok">Continue</button></div>
@@ -167,7 +167,7 @@ header{padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
  <div class="in">
-  <img src="icons/icon-192.png" alt="Neurokey" width="104" height="104" style="border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.45)"><h1 id="gTitle" class="hd" style="font-size:32px">Neurokey</h1>
+  <img src="icons/icon-192.png" alt="Meta-Neurokey" width="104" height="104" style="border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.45)"><h1 id="gTitle" class="hd" style="font-size:32px">Meta-Neurokey</h1>
   <p class="small">For grown-ups. Sign in or create an account to open the app for your child. Children do not sign in.</p>
   <div class="tabs2"><button type="button" class="pill" id="gTabIn" aria-pressed="true">Sign in</button><button type="button" class="pill" id="gTabUp" aria-pressed="false">Create account</button></div>
   <form id="gForm" novalidate>

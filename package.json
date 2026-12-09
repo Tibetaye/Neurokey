@@ -2,7 +2,7 @@
   "name": "neurokey",
   "version": "0.1.0",
   "private": true,
-  "description": "Neurokey: picture-based stories and AI skills for children aged 3 to 11.",
+  "description": "Meta-Neurokey: picture-based stories and AI skills for children aged 3 to 11.",
   "scripts": {
     "start": "npx --yes http-server app -p 8080 -c-1",
     "mobile:add": "cap add android && cap add ios",
